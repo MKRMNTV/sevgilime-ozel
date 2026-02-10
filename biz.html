@@ -1,0 +1,104 @@
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<title>Biz ❤️</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="changingText">
+<h1 class="center">Biz ❤️</h1>
+</div>
+
+
+<div class="people">
+<a href="ben.html" class="person">
+<img src="fotoğraflar/1.jpeg" />
+<p style=" font-family:'Times New Roman', Times, sans-serif;
+line-height:1em;
+color:#00c8ff;
+font-weight:bold;
+font-size:50px;
+text-shadow:0px 0px 0 rgb(-25,175,230),1px 1px 0 rgb(-39,161,216),2px 2px 0 rgb(-54,146,201),3px 3px 0 rgb(-69,131,186), 4px 4px 0 rgb(-84,116,171),5px 5px 4px rgba(0,0,0,0.45),5px 5px 1px rgba(0,0,0,0.5),0px 0px 4px rgba(0,0,0,.2);
+">Erbil</p>
+</a>
+
+
+<a href="sevgilim.html" class="person">
+<img style="width: 200;" src="/fotoğraflar/2.jpeg" />
+<p style="font-family:'Times New Roman', Times, sans-serif;
+line-height:1em;
+color:#ab189a;
+font-weight:bold;
+font-size:50px;
+text-shadow:0px 0px 0 rgb(146,-1,129),1px 1px 0 rgb(132,-15,115),2px 2px 0 rgb(117,-30,100),3px 3px 0 rgb(102,-45,85), 4px 4px 0 rgb(87,-60,70),5px 5px 4px rgba(0,0,0,0.45),5px 5px 1px rgba(0,0,0,0.5),0px 0px 4px rgba(0,0,0,.2);
+">Menekşe </p>
+</a>
+</div>
+<script>
+const texts = ["Bizim Anılarımız❤️","Erbil ❤️ Menekşe","Sonsuza Kadar","Seni seveceğim ❤️"];
+const sizes = ["32px","26px","34px","28px"];
+const colors = ["#ab189a", "#00c8ff"];
+ 
+let i = 0;
+
+setInterval(()=>{
+  document.querySelectorAll('.changingText').forEach(el=>{
+
+    const color = colors[i % colors.length];
+
+    el.textContent = texts[i];
+    el.style.fontSize = sizes[i];
+    el.style.color = color;
+
+    // Neon 3D glow efekti
+    el.style.textShadow = `
+      0 0 1px ${color},
+      0 0 1px ${color},
+      0 0 20px ${color},
+      2px 2px 0 #000,
+      4px 4px 6px rgba(0,0,0,0.6)
+    `;
+  });
+
+  i = (i + 1) % texts.length;
+
+}, 2000);
+
+// Telefon sallayınca damla hareketi
+if(window.DeviceOrientationEvent){
+window.addEventListener('deviceorientation',e=>{
+const drop=document.querySelector('.waterDrop');
+const x=e.gamma*5;
+const y=e.beta*3;
+drop.style.transform=`translate(${x}px,${y}px)`;
+});
+}
+</script>
+</body>
+</html>
+
+
+
+
+
+
+<!-- ========================= -->
+<!-- ben.html -->
+<!-- ========================= -->
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<title>Ben</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="detail">
+<h1 style="color:#ab189a">Mesafenin bir önemi yok.</h1>
+<p style="color:#1d7a94; font-size: 30px; font-family:Georgia, 'Times New Roman', Times, serif;background-color: #eaa0e1; border-radius: 20px;" >
+Sana 4 saat 33 dakika 43 saniye 430km uzaklıktayım.
+</p>
+</body>
+</html>
+
+
+</html>
